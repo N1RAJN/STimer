@@ -55,7 +55,7 @@ export function showSessionViewModal(sessionId) {
     session.PausesInSession.forEach((pause) => {
         sessionViewTimeStamp.append(
             // Truncation of milliseconds might cause in loss of few seconds
-            // (max being number_of_pauses + 1 seconds)
+            // (max being (number_of_pauses + 1) seconds)
             makeSection("Study", sectionStart, pause.StartedAt),
         );
         sessionViewTimeStamp.append(
@@ -94,6 +94,7 @@ export function showSessionViewModal(sessionId) {
         const duration = section.dataset.Duration;
         const rect = e.target.getBoundingClientRect();
         const width = rect.width;
+
         sessionViewStartToolTip.textContent = startedAt;
         sessionViewStartToolTip.style.left = `${rect.left}px`;
         sessionViewStartToolTip.style.top = `${rect.top - 30}px`;
@@ -133,6 +134,7 @@ export function showSessionViewModal(sessionId) {
 document.addEventListener(customEvents.SessionView, () => {
     showSessionViewModal(globals.sessionToView.id);
 });
+
 sessionViewModalCloseButton.addEventListener("click", () => {
     sessionViewModal.close();
 });
